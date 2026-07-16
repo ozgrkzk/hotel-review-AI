@@ -1,0 +1,9 @@
+reviews.db
+*.csv
+*.xlsx
+.DS_Store
+__MACOSX/
+config.yaml
+*.pyc
+__pycache__/
+.env

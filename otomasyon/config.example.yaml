@@ -1,0 +1,28 @@
+# Google Maps Yorum Toplama - Örnek Yapılandırma
+# Kullanım:  python main.py --config config.yaml
+# (Bu dosyayı config.yaml olarak kopyalayıp düzenleyin.)
+
+# --- Hedef (biri zorunlu) ---
+url: "https://www.google.com/maps/place/ORNEK_ISLETME"
+# search: "Starbucks Kadıköy"
+
+# --- Toplama ---
+max_reviews: 0          # 0 = tüm yorumlar, örn 1000 = ilk 1000
+sort: "newest"          # newest | relevant | highest | lowest
+lang: "en"              # tarih ayrıştırma için 'en' önerilir
+
+# --- Tarayıcı ---
+headless: true          # false yaparsanız tarayıcıyı görürsünüz (hata ayıklama)
+scroll_pause: 1.2       # her kaydırma sonrası bekleme (saniye)
+max_stale_rounds: 6     # yeni yorum gelmeyen tur sayısı -> dur
+
+# --- Çıktı ---
+db_path: "reviews.db"
+output: null            # null = otomatik ad (yorumlar_isletme-adi)
+export_format: "xlsx"   # xlsx | csv | both
+
+# --- Proxy (opsiyonel) ---
+proxy:
+  server: null          # örn: "http://123.45.67.89:8080" veya "socks5://host:1080"
+  username: null
+  password: null
